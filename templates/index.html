@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+  <head>
+    <title>AI Sales Engine</title>
+    <style>
+      body {
+        font-family: Arial;
+        background: #f5f5f5;
+        padding: 40px;
+      }
+
+      .container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        width: 500px;
+        margin: auto;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+      }
+
+      button {
+        padding: 10px 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+      }
+
+      .result {
+        margin-top: 20px;
+        background: #f1f1f1;
+        padding: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>AI Sales Outreach Engine</h2>
+      <h3>Find Leads by Industry</h3>
+
+      <form action="/find-leads" method="post">
+        <input
+          name="industry"
+          placeholder="Enter industry (ex: fintech startups)"
+          required
+        />
+
+        <button type="submit">Find Leads</button>
+      </form>
+      {% if leads %}
+
+      <div class="result">
+        <h3>Generated Leads</h3>
+
+        <ul>
+          {% for lead in leads %}
+
+          <li>
+            <strong>{{lead.company}}</strong><br />
+
+            <a href="{{lead.website}}" target="_blank">{{lead.website}}</a>
+          </li>
+
+          {% endfor %}
+        </ul>
+      </div>
+
+      {% endif %}
+
+      <form action="/generate" method="post">
+        <input name="company" placeholder="Company Name" required />
+
+        <input name="website" placeholder="Website" required />
+
+        <input name="industry" placeholder="Industry" required />
+
+        <input name="email" placeholder="Email" required />
+
+        <button type="submit">Generate Outreach</button>
+      </form>
+
+      {% if research %}
+      <div class="result">
+        <h3>AI Company Research</h3>
+        <p>{{research}}</p>
+
+        <h3>Generated Email</h3>
+        <p>{{generated_email}}</p>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
